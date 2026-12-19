@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Controller\DTO\QRRequestDTO;
 use App\Entity\QRCheck;
 use App\Service\Fiscal\FiscalService;
-use App\Service\TableService;
+use App\Service\Table\TableGeneratorInterface;
 use chillerlan\QRCode\Detector\QRCodeDetectorException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
@@ -26,7 +26,7 @@ final class RootController extends AbstractController
         QRRequestDTO $requestDTO,
         //Request $request,
         FiscalService $service,
-        TableService $tableService,
+        TableGeneratorInterface $tableService,
     ): Response
     {
         try {
