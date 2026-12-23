@@ -6,6 +6,7 @@ services:
     volumes:
       - ./app:/application
       - ./infra/php.ini:/usr/local/etc/php/conf.d/docker-app-php.ini
+      - ./.env:/application/.env.local
 
   nginx:
     image: nginx:latest
